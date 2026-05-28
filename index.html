@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Restaurante Nueva Estrella · Cocina tradicional en Paiporta</title>
+<meta name="description" content="Restaurante Nueva Estrella, cocina casera y tradicional en Paiporta desde 1999. Arroces, brasas, pescados y platos de mercado. Reservas: 665 442 769." />
+<link rel="icon" type="image/png" href="assets/logo.png" />
+<link rel="apple-touch-icon" href="assets/logo.png" />
+<meta property="og:title" content="Restaurante Nueva Estrella · Paiporta" />
+<meta property="og:description" content="Cocina casera y tradicional en Paiporta desde 1999. Calidad y profesionalidad a su servicio." />
+<meta property="og:image" content="assets/logo.png" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="es_ES" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --noche: #160c0a;
+    --noche-profunda: #0d0706;
+    --noche-media: #221310;
+    --tierra: #3a221b;
+    --crema: #f3e6cf;
+    --crema-suave: #e7d4b3;
+    --dorado: #c79a4a;
+    --dorado-claro: #e0bb73;
+    --estrella: #9c2a1a;
+    --estrella-brasa: #c0411f;
+    --texto: #f3e6cf;
+    --texto-tenue: rgba(243, 230, 207, 0.72);
+    --linea: rgba(199, 154, 74, 0.22);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  @media (max-width: 520px) { html { scroll-padding-top: 70px; } }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--noche-profunda);
+    color: var(--texto);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--dorado); color: var(--noche-profunda); }
+
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--noche-profunda); }
+  ::-webkit-scrollbar-thumb { background: var(--tierra); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--dorado); }
+
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 500; line-height: 1.15; }
+
+  img { max-width: 100%; display: block; }
+
+  /* ============ NAV ============ */
+  nav {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    padding: 1.4rem 3rem;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all .4s ease;
+    background: transparent;
+  }
+  nav.scrolled {
+    background: rgba(13, 7, 6, 0.93);
+    backdrop-filter: blur(14px);
+    padding: 0.85rem 3rem;
+    box-shadow: 0 2px 30px rgba(0,0,0,.5);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    text-decoration: none;
+  }
+  .logo-img {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+    transition: transform .4s ease;
+  }
+  .logo:hover .logo-img { transform: scale(1.04); }
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+  }
+  .logo-text .name {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.35rem;
+    color: var(--crema);
+    letter-spacing: 0.5px;
+  }
+  .logo-text .name span { color: var(--dorado); }
+  .logo-text .sub {
+    font-size: 0.6rem;
+    font-family: 'Inter', sans-serif;
+    color: var(--dorado);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    font-weight: 500;
+  }
+  .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+  .nav-links a {
+    color: var(--crema);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+    position: relative;
+    padding: 4px 0;
+    transition: color .3s ease;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0;
+    width: 0; height: 1px;
+    background: var(--dorado);
+    transition: width .35s ease;
+  }
+  .nav-links a:hover { color: var(--dorado-claro); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--estrella);
+    color: var(--crema) !important;
+    padding: 0.7rem 1.4rem !important;
+    border-radius: 2px;
+    transition: all .3s ease;
+    border: 1px solid var(--estrella);
+  }
+  .nav-cta:hover {
+    background: var(--estrella-brasa);
+    border-color: var(--estrella-brasa);
+    transform: translateY(-1px);
+  }
+  .nav-cta::after { display: none; }
+
+  .burger { display: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 6px; }
+  .burger span { width: 26px; height: 1.8px; background: var(--crema); transition: transform .3s ease, opacity .25s ease; transform-origin: center; }
+  .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .burger.open span:nth-child(2) { opacity: 0; }
+  .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ============ HERO ============ */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-align: center;
+    padding: 140px 2rem 80px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(192, 65, 31, 0.18), transparent 55%),
+      radial-gradient(ellipse at 80% 70%, rgba(199, 154, 74, 0.14), transparent 60%),
+      linear-gradient(180deg, var(--noche) 0%, var(--noche-profunda) 100%);
+    z-index: 0;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(90deg, transparent 0 80px, rgba(199, 154, 74, 0.04) 80px 81px),
+      repeating-linear-gradient(0deg, transparent 0 80px, rgba(199, 154, 74, 0.04) 80px 81px);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--dorado);
+    font-size: 0.72rem;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+    font-weight: 500;
+  }
+  .hero-eyebrow .line { width: 50px; height: 1px; background: var(--dorado); display: inline-block; }
+  .hero-eyebrow .star { color: var(--estrella-brasa); font-size: 1rem; }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.4rem, 10vw, 8rem);
+    font-weight: 500;
+    color: var(--crema);
+    line-height: 0.95;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 .restaurante-pre {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--dorado);
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    line-height: 1;
+  }
+  .hero h1 .estrella {
+    display: block;
+    font-style: italic;
+    color: var(--dorado-claro);
+    font-weight: 400;
+  }
+  .hero p.tag {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+    color: var(--texto-tenue);
+    max-width: 600px;
+    margin: 0 auto 0.6rem;
+    font-style: italic;
+    letter-spacing: 0.5px;
+  }
+  .hero p.lema {
+    color: var(--dorado);
+    font-size: 0.85rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin: 2.3rem auto 3rem;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 1.2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 1.1rem 2.4rem;
+    font-size: 0.78rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 2px;
+    transition: all .35s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-primary {
+    background: var(--estrella);
+    color: var(--crema);
+    border-color: var(--estrella);
+  }
+  .btn-primary:hover {
+    background: var(--estrella-brasa);
+    border-color: var(--estrella-brasa);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(156, 42, 26, 0.4);
+  }
+  .btn-ghost {
+    color: var(--crema);
+    border-color: var(--dorado);
+  }
+  .btn-ghost:hover {
+    background: var(--dorado);
+    color: var(--noche-profunda);
+    transform: translateY(-2px);
+  }
+
+  /* ============ WHATSAPP FLOATING ============ */
+  .wa-float {
+    position: fixed;
+    bottom: 1.6rem;
+    right: 1.6rem;
+    z-index: 999;
+    width: 60px;
+    height: 60px;
+    background: #25d366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+    transition: transform .3s ease, box-shadow .3s ease;
+    text-decoration: none;
+  }
+  .wa-float:hover {
+    transform: translateY(-3px) scale(1.06);
+    box-shadow: 0 12px 30px rgba(37, 211, 102, 0.6);
+  }
+  .wa-float svg { width: 32px; height: 32px; fill: #fff; }
+  .wa-float::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: rgba(37, 211, 102, 0.35);
+    z-index: -1;
+    animation: waPulse 2s ease-out infinite;
+  }
+  @keyframes waPulse {
+    0% { transform: scale(0.85); opacity: 0.9; }
+    100% { transform: scale(1.4); opacity: 0; }
+  }
+
+  /* ============ COMÚN SECCIONES ============ */
+  section { padding: 7rem 2rem; position: relative; }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .section-head {
+    text-align: center;
+    margin-bottom: 4.5rem;
+  }
+  .section-eyebrow {
+    color: var(--dorado);
+    font-size: 0.72rem;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    display: inline-block;
+    font-weight: 500;
+  }
+  .section-eyebrow::before,
+  .section-eyebrow::after {
+    content: '— ';
+  }
+  .section-title {
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    color: var(--crema);
+    margin-bottom: 1.2rem;
+  }
+  .section-title em {
+    color: var(--dorado-claro);
+    font-style: italic;
+  }
+  .section-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    color: var(--texto-tenue);
+    max-width: 640px;
+    margin: 0 auto;
+    font-style: italic;
+  }
+
+  /* ============ SOBRE ============ */
+  .about {
+    background: linear-gradient(180deg, var(--noche-profunda) 0%, var(--noche) 100%);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-text .eyebrow {
+    color: var(--dorado);
+    font-size: 0.7rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+  .about-text h2 {
+    font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+    color: var(--crema);
+    margin-bottom: 1.8rem;
+    line-height: 1.1;
+  }
+  .about-text h2 em {
+    color: var(--dorado-claro);
+    font-style: italic;
+  }
+  .about-text p {
+    color: var(--texto-tenue);
+    margin-bottom: 1.3rem;
+    font-size: 1.02rem;
+  }
+  .about-text .quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.45rem;
+    color: var(--dorado-claro);
+    border-left: 2px solid var(--dorado);
+    padding-left: 1.3rem;
+    margin-top: 2rem;
+  }
+  .about-img-wrap {
+    position: relative;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .about-img-wrap img {
+    width: 100%;
+    height: 560px;
+    object-fit: cover;
+    filter: brightness(0.92) saturate(1.05);
+    transition: transform 1.2s ease;
+  }
+  .about-img-wrap:hover img { transform: scale(1.04); }
+  .about-img-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border: 1px solid rgba(243, 230, 207, 0.2);
+    z-index: 2;
+    pointer-events: none;
+  }
+  .about-img-wrap::after {
+    content: '';
+    position: absolute;
+    bottom: -25px; right: -25px;
+    width: 140px; height: 140px;
+    border: 1px solid var(--dorado);
+    z-index: 1;
+  }
+
+  /* Stats */
+  .stats {
+    margin-top: 5rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    padding: 3rem;
+    border-top: 1px solid var(--linea);
+    border-bottom: 1px solid var(--linea);
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: var(--dorado-claro);
+    font-weight: 500;
+    line-height: 1;
+    margin-bottom: 0.6rem;
+  }
+  .stat-label {
+    color: var(--texto-tenue);
+    font-size: 0.72rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+
+  /* ============ CARTA ============ */
+  .carta {
+    background: var(--noche-profunda);
+    position: relative;
+  }
+  .carta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 10% 10%, rgba(199, 154, 74, 0.06), transparent 40%),
+      radial-gradient(circle at 90% 90%, rgba(156, 42, 26, 0.07), transparent 40%);
+    pointer-events: none;
+  }
+  .carta .container { position: relative; z-index: 1; }
+  .carta-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 3.5rem;
+  }
+  .tab {
+    background: transparent;
+    border: 1px solid var(--linea);
+    color: var(--texto-tenue);
+    padding: 0.75rem 1.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .3s ease;
+    border-radius: 2px;
+  }
+  .tab:hover { color: var(--crema); border-color: var(--dorado); }
+  .tab.active {
+    background: var(--estrella);
+    color: var(--crema);
+    border-color: var(--estrella);
+  }
+  .carta-panel { display: none; }
+  .carta-panel.active { display: block; animation: fadeIn .5s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .dish-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem 3.5rem;
+  }
+  .dish {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+    padding: 1rem 0;
+    border-bottom: 1px dashed rgba(199, 154, 74, 0.18);
+  }
+  .dish-name {
+    color: var(--crema);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.18rem;
+    font-weight: 500;
+    flex: 1;
+    line-height: 1.3;
+  }
+  .dish-name small {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    color: var(--texto-tenue);
+    font-size: 0.78rem;
+    font-style: italic;
+    margin-top: 4px;
+    font-weight: 300;
+  }
+  .dish-dots {
+    flex: 1;
+    border-bottom: 1px dotted rgba(199, 154, 74, 0.3);
+    transform: translateY(-4px);
+    min-width: 20px;
+  }
+  .dish-price {
+    color: var(--dorado-claro);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Subtítulos dentro de un panel (Ensaladas, Hamburguesas, etc.) */
+  .panel-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--dorado-claro);
+    font-size: 1.7rem;
+    text-align: center;
+    margin: 2.8rem 0 1.6rem;
+    position: relative;
+    font-weight: 500;
+  }
+  .panel-sub::before,
+  .panel-sub::after {
+    content: '';
+    display: inline-block;
+    width: 50px;
+    height: 1px;
+    background: var(--dorado);
+    vertical-align: middle;
+    margin: 0 1rem;
+    opacity: 0.6;
+  }
+  .panel-sub:first-child { margin-top: 0; }
+  .panel-note {
+    text-align: center;
+    color: var(--texto-tenue);
+    font-style: italic;
+    margin-top: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+  }
+
+  /* Postres */
+  .postres-msg {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, rgba(199, 154, 74, 0.08), rgba(156, 42, 26, 0.06));
+    border: 1px solid var(--linea);
+    border-radius: 4px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .postres-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    background: rgba(199, 154, 74, 0.12);
+    color: var(--dorado-claro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .postres-icon svg { width: 38px; height: 38px; }
+  .postres-msg h3 {
+    font-size: 2.2rem;
+    color: var(--crema);
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+  .postres-msg p {
+    color: var(--texto-tenue);
+    font-size: 1.1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+  }
+  .postres-msg .pregunta {
+    color: var(--dorado-claro);
+    margin-top: 0.7rem;
+    font-size: 1.25rem;
+    letter-spacing: 2px;
+  }
+
+  /* ============ MENÚ FIN DE SEMANA ============ */
+  .menu-section {
+    background: linear-gradient(180deg, var(--noche) 0%, var(--noche-profunda) 100%);
+    position: relative;
+  }
+  .menu-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(156, 42, 26, 0.12), transparent 50%),
+      radial-gradient(circle at 20% 80%, rgba(199, 154, 74, 0.08), transparent 50%);
+    pointer-events: none;
+  }
+  .menu-section .container { position: relative; z-index: 1; }
+  .menu-card {
+    background: linear-gradient(180deg, rgba(34, 19, 16, 0.7), rgba(13, 7, 6, 0.85));
+    border: 1px solid var(--linea);
+    border-radius: 4px;
+    padding: 4rem 3rem;
+    position: relative;
+  }
+  .menu-card::before {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border: 1px solid rgba(199, 154, 74, 0.15);
+    pointer-events: none;
+    border-radius: 2px;
+  }
+  .menu-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 3rem;
+    position: relative;
+    z-index: 1;
+  }
+  .menu-col-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--dorado-claro);
+    font-size: 1.7rem;
+    text-align: center;
+    padding-bottom: 1rem;
+    margin-bottom: 1.4rem;
+    border-bottom: 1px solid var(--linea);
+    font-weight: 500;
+  }
+  .menu-list {
+    list-style: none;
+    padding: 0;
+  }
+  .menu-list li {
+    color: var(--texto);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.12rem;
+    padding: 0.55rem 0 0.55rem 1.2rem;
+    position: relative;
+    line-height: 1.35;
+    border-bottom: 1px dashed rgba(199, 154, 74, 0.12);
+  }
+  .menu-list li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--dorado);
+  }
+  .menu-list li:last-child { border-bottom: none; }
+  .menu-precios {
+    display: flex;
+    gap: 2.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--linea);
+    position: relative;
+    z-index: 1;
+  }
+  .precio-box {
+    border: 1px solid var(--dorado);
+    padding: 1.6rem 2.2rem;
+    border-radius: 2px;
+    min-width: 240px;
+    text-align: center;
+    background: rgba(156, 42, 26, 0.08);
+    transition: all .3s ease;
+  }
+  .precio-box:hover {
+    background: rgba(156, 42, 26, 0.18);
+    transform: translateY(-3px);
+  }
+  .precio-box .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    color: var(--crema);
+    line-height: 1;
+  }
+  .precio-box .lbl {
+    color: var(--dorado);
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 10px;
+  }
+  .precio-box .desc {
+    color: var(--texto-tenue);
+    font-size: 0.85rem;
+    margin-top: 12px;
+    font-style: italic;
+  }
+
+  /* ============ GALERÍA ============ */
+  .galeria {
+    background: linear-gradient(180deg, var(--noche-profunda) 0%, var(--noche) 100%);
+  }
+  .galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 180px;
+    gap: 1rem;
+  }
+  .g-item {
+    overflow: hidden;
+    position: relative;
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  .g-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s ease, filter .6s ease;
+    filter: brightness(0.85) saturate(1.05);
+  }
+  .g-item:hover img {
+    transform: scale(1.08);
+    filter: brightness(1) saturate(1.15);
+  }
+  .g-item::after {
+    content: attr(data-cap);
+    position: absolute;
+    left: 1.2rem; bottom: 1.2rem;
+    color: var(--crema);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: all .4s ease;
+    z-index: 2;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+  }
+  .g-item:hover::after { opacity: 1; transform: translateY(0); }
+  .g1  { grid-column: span 6; grid-row: span 2; }
+  .g2  { grid-column: span 3; grid-row: span 1; }
+  .g3  { grid-column: span 3; grid-row: span 1; }
+  .g4  { grid-column: span 3; grid-row: span 2; }
+  .g5  { grid-column: span 3; grid-row: span 2; }
+  .g6  { grid-column: span 4; grid-row: span 2; }
+  .g7  { grid-column: span 4; grid-row: span 2; }
+  .g8  { grid-column: span 4; grid-row: span 2; }
+  .g9  { grid-column: span 4; grid-row: span 2; }
+  .g10 { grid-column: span 4; grid-row: span 2; }
+  .g11 { grid-column: span 4; grid-row: span 2; }
+
+  /* ============ VISITA / CONTACTO ============ */
+  .visita {
+    background: var(--noche-profunda);
+  }
+  .visita-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .info-card {
+    background: linear-gradient(180deg, var(--noche-media) 0%, var(--noche) 100%);
+    padding: 2.6rem;
+    border: 1px solid var(--linea);
+    border-radius: 4px;
+  }
+  .info-card h3 {
+    font-size: 1.6rem;
+    color: var(--dorado-claro);
+    margin-bottom: 1.6rem;
+    font-style: italic;
+  }
+  .info-row {
+    display: flex;
+    gap: 1.2rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--linea);
+    align-items: flex-start;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(199, 154, 74, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dorado-claro);
+  }
+  .info-icon svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+  .info-row .info-text { flex: 1; }
+  .info-row strong {
+    display: block;
+    color: var(--crema);
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+  .info-row a {
+    color: var(--texto);
+    text-decoration: none;
+    transition: color .3s ease;
+  }
+  .info-row a:hover { color: var(--dorado-claro); }
+
+  .horario {
+    background: linear-gradient(180deg, var(--noche-media) 0%, var(--noche) 100%);
+    padding: 2.6rem;
+    border: 1px solid var(--linea);
+    border-radius: 4px;
+  }
+  .horario h3 {
+    font-size: 1.6rem;
+    color: var(--dorado-claro);
+    margin-bottom: 1.6rem;
+    font-style: italic;
+  }
+  .hor-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--linea);
+    font-size: 0.96rem;
+  }
+  .hor-row:last-child { border-bottom: none; }
+  .hor-row.today {
+    background: rgba(156, 42, 26, 0.15);
+    margin: 0 -1rem;
+    padding: 0.95rem 1rem;
+    border-radius: 3px;
+    border-bottom: none;
+    position: relative;
+  }
+  .hor-row.today::before {
+    content: 'HOY';
+    position: absolute;
+    right: -10px;
+    top: -10px;
+    background: var(--estrella);
+    color: var(--crema);
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+  .hor-day { color: var(--crema); text-transform: capitalize; letter-spacing: 1px; }
+  .hor-time { color: var(--dorado-claro); font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 500; }
+  .hor-time.cerrado { color: rgba(243, 230, 207, 0.35); font-style: italic; }
+
+  .map-wrap {
+    grid-column: 1 / -1;
+    margin-top: 2rem;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--linea);
+    height: 380px;
+    filter: grayscale(0.4) contrast(1.05);
+  }
+  .map-wrap iframe { width: 100%; height: 100%; border: 0; }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--noche-profunda);
+    padding: 4rem 2rem 2rem;
+    border-top: 1px solid var(--linea);
+    text-align: center;
+  }
+  footer .footer-logo-img {
+    height: 80px;
+    width: auto;
+    margin: 0 auto 1rem;
+    display: block;
+  }
+  footer .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 2rem;
+    color: var(--crema);
+    margin-bottom: 0.4rem;
+  }
+  footer .footer-logo span { color: var(--dorado); }
+  footer .footer-sub {
+    color: var(--dorado);
+    font-size: 0.7rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+  footer .footer-lema {
+    color: var(--texto-tenue);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    margin-bottom: 2.5rem;
+  }
+  footer .copyright {
+    color: var(--texto-tenue);
+    font-size: 0.78rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--linea);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  /* ============ REVEAL ============ */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s ease, transform 1s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal.delay-1 { transition-delay: 0.1s; }
+  .reveal.delay-2 { transition-delay: 0.2s; }
+  .reveal.delay-3 { transition-delay: 0.3s; }
+  .reveal.delay-4 { transition-delay: 0.4s; }
+  .reveal-scale { opacity: 0; transform: scale(0.94); transition: opacity 1s ease, transform 1s ease; }
+  .reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 980px) {
+    nav { padding: 1rem 1.4rem; }
+    nav.scrolled { padding: 0.7rem 1.4rem; }
+    .hero { padding: 110px 1.4rem 70px; }
+    .burger { display: flex; z-index: 1001; }
+    .nav-links {
+      position: fixed;
+      top: 0; right: -100%;
+      width: 75%;
+      max-width: 320px;
+      height: 100vh;
+      background: rgba(13, 7, 6, 0.98);
+      backdrop-filter: blur(20px);
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2.2rem;
+      transition: right .4s ease;
+      padding: 2rem;
+    }
+    .nav-links.open { right: 0; }
+    .nav-links a { font-size: 0.95rem; letter-spacing: 4px; }
+    .nav-cta {
+      margin-top: 1rem;
+      padding: 0.95rem 2rem !important;
+      font-size: 0.85rem !important;
+    }
+    .about-grid, .visita-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .stats { grid-template-columns: repeat(2, 1fr); gap: 2.5rem 1rem; padding: 2rem 1rem; margin-top: 3rem; }
+    .dish-grid { grid-template-columns: 1fr; gap: 0.2rem; }
+    section { padding: 4.5rem 1.4rem; }
+    .section-head { margin-bottom: 3rem; }
+    .galeria-grid { grid-template-columns: repeat(6, 1fr); grid-auto-rows: 140px; }
+    .g1, .g2, .g3, .g4, .g5, .g6, .g7, .g8, .g9, .g10, .g11 { grid-column: span 3; grid-row: span 1; }
+    .g1 { grid-column: span 6; grid-row: span 2; }
+    .menu-card { padding: 2rem 1.2rem; }
+    .menu-cols { grid-template-columns: 1fr; gap: 2rem; }
+    .panel-sub::before, .panel-sub::after { width: 30px; margin: 0 0.6rem; }
+    .panel-sub { font-size: 1.4rem; margin: 2.2rem 0 1.2rem; }
+    .menu-precios { gap: 1rem; flex-direction: column; align-items: center; margin-top: 2.5rem; padding-top: 2rem; }
+    .precio-box { min-width: unset; width: 100%; max-width: 360px; }
+    .about-img-wrap img { height: 360px; }
+    .about-img-wrap::after { display: none; }
+    .about-img-wrap::before { inset: 8px; }
+    .info-card, .horario { padding: 1.8rem 1.4rem; }
+    .map-wrap { height: 300px; margin-top: 1.5rem; }
+
+    /* Tabs con scroll horizontal */
+    .carta-tabs {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      justify-content: flex-start;
+      gap: 0.5rem;
+      padding: 0.4rem 0.2rem 1rem;
+      margin-left: -1.4rem;
+      margin-right: -1.4rem;
+      padding-left: 1.4rem;
+      padding-right: 1.4rem;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .carta-tabs::-webkit-scrollbar { display: none; }
+    .tab { white-space: nowrap; flex-shrink: 0; font-size: 0.68rem; padding: 0.7rem 1.1rem; letter-spacing: 2px; }
+
+    /* Hero: ajusta tamaños del título */
+    .hero h1 .restaurante-pre { letter-spacing: 5px; font-size: clamp(1rem, 4vw, 1.4rem); margin-bottom: 0.6rem; }
+    .hero p.tag { font-size: 1.1rem; }
+    .hero p.lema { font-size: 0.72rem; letter-spacing: 4px; margin: 1.8rem auto 2.2rem; }
+    .hero-eyebrow { font-size: 0.62rem; letter-spacing: 5px; gap: 8px; margin-bottom: 2rem; flex-wrap: wrap; justify-content: center; }
+    .hero-eyebrow .line { width: 25px; }
+
+    /* Postres */
+    .postres-msg { padding: 3rem 1.4rem; }
+    .postres-msg h3 { font-size: 1.8rem; }
+
+    /* Galería captions siempre visibles */
+    .g-item::after { opacity: 1; transform: translateY(0); font-size: 0.95rem; left: 0.8rem; bottom: 0.8rem; }
+    .g-item img { filter: brightness(0.7) saturate(1.05); }
+  }
+
+  @media (max-width: 520px) {
+    nav { padding: 0.9rem 1rem; }
+    nav.scrolled { padding: 0.65rem 1rem; }
+    .hero { padding: 95px 1.2rem 60px; }
+    .hero-ctas { flex-direction: column; align-items: center; gap: 0.9rem; }
+    .btn { width: 100%; max-width: 300px; justify-content: center; padding: 1rem 1.5rem; font-size: 0.72rem; letter-spacing: 3px; }
+    .nav-cta { display: none; }
+    .logo-text { display: none; }
+    .logo-img { height: 40px; }
+    .wa-float { width: 56px; height: 56px; bottom: 1rem; right: 1rem; }
+    .wa-float svg { width: 28px; height: 28px; }
+    section { padding: 4rem 1.1rem; }
+    .section-title { font-size: 2rem; }
+    .section-sub { font-size: 1.05rem; }
+    .section-eyebrow { font-size: 0.65rem; letter-spacing: 5px; }
+
+    .hero h1 { font-size: clamp(2.8rem, 14vw, 4rem); }
+    .hero p.tag { font-size: 1rem; line-height: 1.5; }
+    .hero-eyebrow .star { font-size: 0.85rem; }
+
+    .about-text h2 { font-size: 1.9rem; }
+    .about-text p { font-size: 0.95rem; }
+    .about-text .quote { font-size: 1.15rem; padding-left: 1rem; }
+    .stat-num { font-size: 2.5rem; }
+    .stat-label { font-size: 0.62rem; letter-spacing: 3px; }
+
+    .dish { padding: 0.85rem 0; flex-wrap: wrap; }
+    .dish-name { font-size: 1.05rem; flex: 1 1 70%; }
+    .dish-name small { font-size: 0.72rem; }
+    .dish-price { font-size: 1rem; }
+    .dish-dots { display: none; }
+    .panel-note { font-size: 0.95rem; padding: 0 0.5rem; }
+
+    .menu-card { padding: 1.6rem 1rem; }
+    .menu-card::before { inset: 8px; }
+    .menu-col-title { font-size: 1.4rem; }
+    .menu-list li { font-size: 1rem; padding: 0.5rem 0 0.5rem 1rem; }
+
+    .precio-box .num { font-size: 2.2rem; }
+    .precio-box { padding: 1.3rem 1.4rem; }
+
+    .info-row { gap: 0.9rem; padding: 0.95rem 0; }
+    .info-icon { width: 34px; height: 34px; }
+    .info-icon svg { width: 16px; height: 16px; }
+    .hor-row { padding: 0.85rem 0; font-size: 0.92rem; flex-wrap: wrap; gap: 0.4rem; }
+    .hor-time { font-size: 1rem; }
+    .hor-row.today { margin: 0 -0.7rem; padding: 0.85rem 0.7rem; }
+
+    .galeria-grid { grid-auto-rows: 120px; gap: 0.6rem; }
+    .map-wrap { height: 260px; }
+
+    footer { padding: 3rem 1rem 1.5rem; }
+    footer .footer-logo-img { height: 60px; }
+    footer .footer-logo { font-size: 1.6rem; }
+    footer .footer-lema { font-size: 1rem; }
+    footer .copyright { font-size: 0.72rem; line-height: 1.6; }
+  }
+
+  @media (max-width: 380px) {
+    .hero h1 { font-size: 2.4rem; }
+    .hero h1 .restaurante-pre { font-size: 0.95rem; letter-spacing: 4px; }
+    .hero-eyebrow { font-size: 0.55rem; letter-spacing: 3px; }
+    .hero-eyebrow .line { width: 18px; }
+    .section-title { font-size: 1.75rem; }
+    .menu-cols { gap: 1.6rem; }
+    .galeria-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; }
+    .g1, .g2, .g3, .g4, .g5, .g6, .g7, .g8, .g9, .g10, .g11 { grid-column: span 1; grid-row: span 1; }
+    .g1 { grid-column: span 2; grid-row: span 2; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#top" class="logo">
+    <img src="assets/logo.png" alt="Logo Restaurante Nueva Estrella" class="logo-img" />
+    <span class="logo-text">
+      <span class="name">Restaurante <span>Nueva Estrella</span></span>
+      <span class="sub">Paiporta · desde 1999</span>
+    </span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#carta">Carta</a></li>
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#visita">Visítanos</a></li>
+    <li><a href="tel:665442769" class="nav-cta">Reservar</a></li>
+  </ul>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-eyebrow reveal">
+      <span class="line"></span>
+      <span class="star">★</span>
+      <span>Paiporta · desde 1999</span>
+      <span class="star">★</span>
+      <span class="line"></span>
+    </div>
+    <h1 class="reveal delay-1">
+      <span class="restaurante-pre">Restaurante</span>
+      Nueva
+      <span class="estrella">Estrella</span>
+    </h1>
+    <p class="tag reveal delay-2">Cocina casera, tradicional y de mercado en el corazón de Paiporta. Más de veinticinco años cocinando con la receta de la madre y el atrevimiento del presente.</p>
+    <p class="lema reveal delay-3">— Calidad y profesionalidad a su servicio —</p>
+    <div class="hero-ctas reveal delay-4">
+      <a href="#carta" class="btn btn-primary">Ver la carta</a>
+      <a href="tel:665442769" class="btn btn-ghost">Reserva: 665 442 769</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOBRE ============ -->
+<section class="about" id="nosotros">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <span class="eyebrow">Sobre nosotros</span>
+        <h2>Una familia. <em>Una receta.</em> Más de 25 años.</h2>
+        <p>El Restaurante Nueva Estrella fue fundado en <strong>1999 por Pedro y Antonia</strong>. Con la ayuda de sus hijos consiguieron hacer del restaurante un lugar de referencia en Paiporta.</p>
+        <p>Años después, su hija cogió el testigo de sus padres y, manteniendo la esencia de la cocina casera y tradicional y con la influencia de su madre, unida a la creatividad de una cocina más moderna, dan fruto a la cocina actual del Nueva Estrella.</p>
+        <p>Después de más de 25 años y junto a nuestro equipo de profesionales, queremos agradeceros a todos los que alguna vez habéis venido a nuestro establecimiento y que hayáis sido partícipes de nuestro éxito profesional.</p>
+        <div class="quote">Gracias y recuerda, relájate y disfruta.</div>
+      </div>
+      <div class="about-img-wrap reveal-scale">
+        <img src="assets/sala.png" alt="Interior del comedor del Restaurante Nueva Estrella en Paiporta" />
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat">
+        <div class="stat-num" data-count="25">0</div>
+        <div class="stat-label">+ años de oficio</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-count="1999">0</div>
+        <div class="stat-label">desde el año</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-count="60">0</div>
+        <div class="stat-label">+ platos en carta</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-count="100">0</div>
+        <div class="stat-label">% producto del día</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CARTA ============ -->
+<section class="carta" id="carta">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">Nuestra carta</span>
+      <h2 class="section-title">Sabor que <em>se queda</em></h2>
+      <p class="section-sub">Brasas, pescados de mercado y los entrantes de toda la vida. La carta completa, sin atajos.</p>
+    </div>
+
+    <div class="carta-tabs reveal">
+      <button class="tab active" data-target="entrantes">Entrantes y Ensaladas</button>
+      <button class="tab" data-target="carnes">Carnes</button>
+      <button class="tab" data-target="pescados">Pescados</button>
+      <button class="tab" data-target="bocadillos">Bocadillos y Hamburguesas</button>
+      <button class="tab" data-target="vinos">Vinos</button>
+      <button class="tab" data-target="postres">Postres</button>
+    </div>
+
+    <!-- ENTRANTES + ENSALADAS -->
+    <div class="carta-panel active" id="entrantes">
+      <h3 class="panel-sub reveal">Entrantes</h3>
+      <div class="dish-grid reveal">
+        <div class="dish"><span class="dish-name">Tabla de jamón y queso manchego</span><span class="dish-dots"></span><span class="dish-price">15,00 €</span></div>
+        <div class="dish"><span class="dish-name">Tabla manchega<small>jamón, queso manchego, salchichón y chorizo ibérico</small></span><span class="dish-dots"></span><span class="dish-price">17,00 €</span></div>
+        <div class="dish"><span class="dish-name">Tabla de jamón ibérico<small>50% raza ibérica</small></span><span class="dish-dots"></span><span class="dish-price">20,00 €</span></div>
+        <div class="dish"><span class="dish-name">Foie de pato con cebolla caramelizada<small>y sirope de Pedro Ximénez</small></span><span class="dish-dots"></span><span class="dish-price">15,00 €</span></div>
+        <div class="dish"><span class="dish-name">Anchoas del Cantábrico Nº 0<small>sobre fondo de tomate natural</small></span><span class="dish-dots"></span><span class="dish-price">12,00 €</span></div>
+        <div class="dish"><span class="dish-name">Queso de cabra con cebolla caramelizada<small>y confitura de fresa</small></span><span class="dish-dots"></span><span class="dish-price">13,00 €</span></div>
+        <div class="dish"><span class="dish-name">Queso fresco frito<small>con confitura de arándanos</small></span><span class="dish-dots"></span><span class="dish-price">8,00 €</span></div>
+        <div class="dish"><span class="dish-name">Corazones de alcachofa<small>crema de boletus, foie y huevo poché</small></span><span class="dish-dots"></span><span class="dish-price">13,00 €</span></div>
+        <div class="dish"><span class="dish-name">Tabla de verduras a la plancha</span><span class="dish-dots"></span><span class="dish-price">13,00 €</span></div>
+        <div class="dish"><span class="dish-name">Revuelto de setas y ajetes<small>con morcilla, salmón, gambas o jamón</small></span><span class="dish-dots"></span><span class="dish-price">13,00 €</span></div>
+        <div class="dish"><span class="dish-name">Buñuelos de bacalao<small>con alioli negro y crema de piquillo</small></span><span class="dish-dots"></span><span class="dish-price">3,00 €/ud</span></div>
+        <div class="dish"><span class="dish-name">Pulpo a la brasa con cachelos</span><span class="dish-dots"></span><span class="dish-price">18,00 €</span></div>
+        <div class="dish"><span class="dish-name">Gambones al ajillo<small>con reducción de brandy (6 uds)</small></span><span class="dish-dots"></span><span class="dish-price">13,00 €</span></div>
+        <div class="dish"><span class="dish-name">Crujiente de berenjena a los tres quesos<small>con miel y virutas de jamón</small></span><span class="dish-dots"></span><span class="dish-price">15,00 €</span></div>
+        <div class="dish"><span class="dish-name">Tartar de salmón ahumado<small>con aguacate y mango</small></span><span class="dish-dots"></span><span class="dish-price">15,00 €</span></div>
+        <div class="dish"><span class="dish-name">Rabo de toro mechado<small>crema de patata trufada y huevo poché</small></span><span class="dish-dots"></span><span class="dish-price">15,00 €</span></div>
+        <div class="dish"><span class="dish-name">Zamburiñas con langostinos a la plancha</span><span class="dish-dots"></span><span class="dish-price">3,50 €/ud</span></div>
+        <div class="dish"><span class="dish-name">Gofre de patata con confit de pato<small>pimientos e higos confitados</small></span><span class="dish-dots"></span><span class="dish-price">15,00 €</span></div>
+        <div class="dish"><span class="dish-name">Croquetas de jamón o boletus</span><span class="dish-dots"></span><span class="dish-price">3,50 €/ud</span></div>
+        <div class="dish"><span class="dish-name">Calamar a la romana</span><span class="dish-dots"></span><span class="dish-price">12,00 €</span></div>
+        <div class="dish"><span class="dish-name">Chipirón a la plancha<small>con salsa mery</small></span><span class="dish-dots"></span><span class="dish-price">12,00 €</span></div>
+        <div class="dish"><span class="dish-name">Patatas bravas</span><span class="dish-dots"></span><span class="dish-price">7,00 €</span></div>
+        <div class="dish"><span class="dish-name">Suspiros de jamón con pimientos del padrón</span><span class="dish-dots"></span><span class="dish-price">8,00 €</span></div>
+        <div class="dish"><span class="dish-name">Zarajos de Cuenca</span><span class="dish-dots"></span><span class="dish-price">6,00 €</span></div>
+        <div class="dish"><span class="dish-name">Ensaladilla rusa</span><span class="dish-dots"></span><span class="dish-price">8,00 €</span></div>
+        <div class="dish"><span class="dish-name">Sepionet a la plancha</span><span class="dish-dots"></span><span class="dish-price">14,00 €</span></div>
+        <div class="dish"><span class="dish-name">Oreja de cerdo adobada</span><span class="dish-dots"></span><span class="dish-price">8,00 €</span></div>
+        <div class="dish"><span class="dish-name">Morro</span><span class="dish-dots"></span><span class="dish-price">7,00 €</span></div>
+        <div class="dish"><span class="dish-name">Esgarraet</span><span class="dish-dots"></span><span class="dish-price">8,00 €</span></div>
+      </div>
+
+      <h3 class="panel-sub reveal">Ensaladas</h3>
+      <div class="dish-grid reveal">
+        <div class="dish"><span class="dish-name">Ensalada de tomates raf<small>brotes, albahaca, anchoas y frutos secos</small></span><span class="dish-dots"></span><span class="dish-price">13,00 €</span></div>
+        <div class="dish"><span class="dish-name">Ensalada de ventresca de atún<small>pimientos asados, tomate raf y mozzarella fresca</small></span><span class="dish-dots"></span><span class="dish-price">15,00 €</span></div>
+        <div class="dish"><span class="dish-name">Ensalada de canónigos<small>con queso de cabra y virutas de jamón</small></span><span class="dish-dots"></span><span class="dish-price">13,00 €</span></div>
+        <div class="dish"><span class="dish-name">Ensalada Estrella<small>lechuga, tomate, atún, queso, anchoas, espárragos y huevo</small></span><span class="dish-dots"></span><span class="dish-price">10,00 €</span></div>
+      </div>
+    </div>
+
+    <!-- CARNES -->
+    <div class="carta-panel" id="carnes">
+      <div class="dish-grid reveal">
+        <div class="dish"><span class="dish-name">Chuletón de ternera a la brasa<small>800 g</small></span><span class="dish-dots"></span><span class="dish-price">30,00 €</span></div>
+        <div class="dish"><span class="dish-name">Entrecot de ternera gallega a la brasa</span><span class="dish-dots"></span><span class="dish-price">19,50 €</span></div>
+        <div class="dish"><span class="dish-name">Solomillo de ternera a la brasa</span><span class="dish-dots"></span><span class="dish-price">21,00 €</span></div>
+        <div class="dish"><span class="dish-name">Bistec de ternera</span><span class="dish-dots"></span><span class="dish-price">14,00 €</span></div>
+        <div class="dish"><span class="dish-name">Pechuga de pollo<small>a la plancha o empanada</small></span><span class="dish-dots"></span><span class="dish-price">14,00 €</span></div>
+        <div class="dish"><span class="dish-name">Chuletas de cordero a la brasa</span><span class="dish-dots"></span><span class="dish-price">18,00 €</span></div>
+      </div>
+      <p class="panel-note">Todas las carnes pueden acompañarse de salsa pimienta o roquefort.</p>
+    </div>
+
+    <!-- PESCADOS -->
+    <div class="carta-panel" id="pescados">
+      <div class="dish-grid reveal">
+        <div class="dish"><span class="dish-name">Emperador al corte<small>con salsa verde</small></span><span class="dish-dots"></span><span class="dish-price">17,00 €</span></div>
+        <div class="dish"><span class="dish-name">Bacalao en tempura<small>con crema de pimientos del piquillo</small></span><span class="dish-dots"></span><span class="dish-price">17,00 €</span></div>
+        <div class="dish"><span class="dish-name">Merluza a la romana</span><span class="dish-dots"></span><span class="dish-price">16,00 €</span></div>
+        <div class="dish"><span class="dish-name">Merluza a la plancha</span><span class="dish-dots"></span><span class="dish-price">16,00 €</span></div>
+        <div class="dish"><span class="dish-name">Sepionet con salsa verde</span><span class="dish-dots"></span><span class="dish-price">17,00 €</span></div>
+        <div class="dish"><span class="dish-name">Parrillada de pescado<small>½ emperador, merluza, sepionet y calamares</small></span><span class="dish-dots"></span><span class="dish-price">30,00 €</span></div>
+      </div>
+    </div>
+
+    <!-- BOCADILLOS, BURGERS Y SÁNDWICHES -->
+    <div class="carta-panel" id="bocadillos">
+      <h3 class="panel-sub reveal">Bocadillos</h3>
+      <div class="dish-grid reveal">
+        <div class="dish"><span class="dish-name">Bocadillo Estrella<small>ternera, queso, bacon, tomate, lechuga y mayonesa</small></span><span class="dish-dots"></span><span class="dish-price">10,00 €</span></div>
+        <div class="dish"><span class="dish-name">Chivito<small>lomo, bacon, lechuga, tomate y mayonesa</small></span><span class="dish-dots"></span><span class="dish-price">10,00 €</span></div>
+        <div class="dish"><span class="dish-name">Roseto<small>pechuga, cebolla, queso y mayonesa</small></span><span class="dish-dots"></span><span class="dish-price">10,00 €</span></div>
+        <div class="dish"><span class="dish-name">Jamón a la catalana</span><span class="dish-dots"></span><span class="dish-price">10,00 €</span></div>
+      </div>
+
+      <h3 class="panel-sub reveal">Hamburguesas</h3>
+      <div class="dish-grid reveal">
+        <div class="dish"><span class="dish-name">Hamburguesa Estrella<small>huevo, queso, bacon, tomate, lechuga y mayonesa</small></span><span class="dish-dots"></span><span class="dish-price">10,00 €</span></div>
+        <div class="dish"><span class="dish-name">Hamburguesa Especial<small>queso de cabra, cebolla caramelizada, confitura de tomate, lechuga y mayonesa</small></span><span class="dish-dots"></span><span class="dish-price">12,00 €</span></div>
+      </div>
+      <p class="panel-note">Opción Angus madurada 45 días: +3,00 €</p>
+
+      <h3 class="panel-sub reveal">Sándwiches y montaditos</h3>
+      <div class="dish-grid reveal">
+        <div class="dish"><span class="dish-name">Sándwich Estrella<small>pechuga, huevos, york, queso, bacon, lechuga y mayonesa</small></span><span class="dish-dots"></span><span class="dish-price">8,00 €</span></div>
+        <div class="dish"><span class="dish-name">Sándwich Vegetal<small>mayonesa, lechuga, tomate, maíz, zanahoria, atún, huevo duro, espárragos y anchoas</small></span><span class="dish-dots"></span><span class="dish-price">7,00 €</span></div>
+        <div class="dish"><span class="dish-name">Mixto<small>york y queso</small></span><span class="dish-dots"></span><span class="dish-price">4,00 €</span></div>
+        <div class="dish"><span class="dish-name">Montaditos fríos o calientes</span><span class="dish-dots"></span><span class="dish-price">3,00 €/ud</span></div>
+        <div class="dish"><span class="dish-name">Pan tostado con tomate y humus casero</span><span class="dish-dots"></span><span class="dish-price">1,00 €/pers</span></div>
+      </div>
+    </div>
+
+    <!-- VINOS -->
+    <div class="carta-panel" id="vinos">
+      <h3 class="panel-sub reveal">Tintos</h3>
+      <div class="dish-grid reveal">
+        <div class="dish"><span class="dish-name">Asúa Crianza<small>D.O. Rioja · Tempranillo</small></span><span class="dish-dots"></span><span class="dish-price">18,00 €</span></div>
+        <div class="dish"><span class="dish-name">Bobal de San Juan<small>D.O. Utiel-Requena · Bobal</small></span><span class="dish-dots"></span><span class="dish-price">18,00 €</span></div>
+        <div class="dish"><span class="dish-name">Viña Real Crianza<small>D.O. Rioja · Tempranillo / Garnacha / Mazuelo</small></span><span class="dish-dots"></span><span class="dish-price">18,00 €</span></div>
+        <div class="dish"><span class="dish-name">Cune Crianza<small>D.O. Rioja · Tempranillo</small></span><span class="dish-dots"></span><span class="dish-price">18,00 €</span></div>
+        <div class="dish"><span class="dish-name">1860 Garnacha tintorera<small>D.O. Almansa</small></span><span class="dish-dots"></span><span class="dish-price">20,00 €</span></div>
+        <div class="dish"><span class="dish-name">Finca Vallejo Roble<small>D.O. Ribera del Duero · Tempranillo</small></span><span class="dish-dots"></span><span class="dish-price">20,00 €</span></div>
+        <div class="dish"><span class="dish-name">Bela Crianza<small>D.O. Ribera del Duero · Tempranillo</small></span><span class="dish-dots"></span><span class="dish-price">22,00 €</span></div>
+        <div class="dish"><span class="dish-name">Cune Roble<small>D.O. Ribera del Duero · Tempranillo</small></span><span class="dish-dots"></span><span class="dish-price">22,00 €</span></div>
+        <div class="dish"><span class="dish-name">Juan de Juanes<small>D.O. Valencia · Tempranillo / Garnacha / Syrah</small></span><span class="dish-dots"></span><span class="dish-price">16,00 €</span></div>
+        <div class="dish"><span class="dish-name">Venta del Puerto Nº 12<small>D.O. Valencia · Cabernet sauvignon / Tempranillo / Merlot / Syrah</small></span><span class="dish-dots"></span><span class="dish-price">22,00 €</span></div>
+        <div class="dish"><span class="dish-name">Les Alcusses<small>D.O. Valencia</small></span><span class="dish-dots"></span><span class="dish-price">22,00 €</span></div>
+      </div>
+
+      <h3 class="panel-sub reveal">Blancos y Rosados</h3>
+      <div class="dish-grid reveal">
+        <div class="dish"><span class="dish-name">La Val<small>D.O. Rías Baixas · Albariño</small></span><span class="dish-dots"></span><span class="dish-price">20,00 €</span></div>
+        <div class="dish"><span class="dish-name">Finca Vallejo<small>D.O. Rueda · Verdejo</small></span><span class="dish-dots"></span><span class="dish-price">20,00 €</span></div>
+        <div class="dish"><span class="dish-name">Castillo de Aza<small>D.O. Rueda · Verdejo</small></span><span class="dish-dots"></span><span class="dish-price">16,00 €</span></div>
+        <div class="dish"><span class="dish-name">Juan de Juanes Blanco<small>D.O. Valencia · Chardonnay / Macabeo</small></span><span class="dish-dots"></span><span class="dish-price">16,00 €</span></div>
+        <div class="dish"><span class="dish-name">Maruxa<small>D.O. Valdeorras · Godello</small></span><span class="dish-dots"></span><span class="dish-price">22,00 €</span></div>
+        <div class="dish"><span class="dish-name">Juan de Juanes Rosado<small>D.O. Valencia · Monastrell / Cabernet Sauvignon</small></span><span class="dish-dots"></span><span class="dish-price">16,00 €</span></div>
+      </div>
+    </div>
+
+    <!-- POSTRES -->
+    <div class="carta-panel" id="postres">
+      <div class="postres-msg reveal">
+        <div class="postres-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13h12l-1.5 7h-9z"/><path d="M5 13a7 7 0 0 1 14 0"/><path d="M12 6V3"/><path d="M9 4l3-1 3 1"/></svg>
+        </div>
+        <h3>Postres caseros</h3>
+        <p>Elaborados por nuestros pasteleros.</p>
+        <p class="pregunta">Pregúntanos.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ MENÚ ============ -->
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">Menú fin de semana</span>
+      <h2 class="section-title">Para compartir <em>mesa y tiempo</em></h2>
+      <p class="section-sub">Una propuesta cambiante con arroces melosos, guisos de cuchara y brasas — la cocina de Antonia llevada a tu mesa.</p>
+    </div>
+
+    <div class="menu-card reveal">
+      <div class="menu-cols">
+        <div class="menu-col">
+          <h3 class="menu-col-title">Entrantes</h3>
+          <ul class="menu-list">
+            <li>Ensalada valenciana</li>
+            <li>Pan con tomate y humus casero</li>
+          </ul>
+        </div>
+        <div class="menu-col">
+          <h3 class="menu-col-title">Primeros</h3>
+          <ul class="menu-list">
+            <li>Arroz meloso de marisco</li>
+            <li>Arroz amb fesols i naps</li>
+            <li>Tosta de salmón ahumado con brotes, roquefort y aguacate</li>
+            <li>Lasaña casera boloñesa</li>
+            <li>Crujiente de berenjena a los tres quesos con miel, virutas de jamón y cebolla caramelizada</li>
+            <li>Revuelto de setas con ajetes y jamón</li>
+            <li>Verduras a la plancha</li>
+            <li>Gazpacho andaluz casero</li>
+            <li>Ensaladilla rusa casera</li>
+            <li>Entremeses variados</li>
+            <li>Corazones de alcachofa con crema de boletus, foie y huevo poché</li>
+          </ul>
+        </div>
+        <div class="menu-col">
+          <h3 class="menu-col-title">Segundos</h3>
+          <ul class="menu-list">
+            <li>Rabo de toro estofado</li>
+            <li>Manitas de cerdo en su salsa</li>
+            <li>Carrillada al vino tinto</li>
+            <li>Chuletas de cordero a la brasa</li>
+            <li>Solomillo de cerdo con bacon y roquefort en cama de cebolla caramelizada</li>
+            <li>Codillo a la miel</li>
+            <li>Canelón de foie y pato con bechamel de jamón</li>
+            <li>Bacalao en tempura con crema de piquillo</li>
+            <li>Emperador a la plancha con salsa verde</li>
+            <li>Caldereta de cordero manchego</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="menu-precios">
+        <div class="precio-box">
+          <div class="num">24 €</div>
+          <div class="lbl">Menú completo</div>
+          <div class="desc">Postre, bebida y café no incluidos</div>
+        </div>
+        <div class="precio-box">
+          <div class="num">18 €</div>
+          <div class="lbl">Menú sencillo</div>
+          <div class="desc">1 plato a elegir entre primeros y segundos · postre, bebida y café no incluidos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERÍA ============ -->
+<section class="galeria" id="galeria">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">La cocina, en imágenes</span>
+      <h2 class="section-title">Lo que <em>te espera</em></h2>
+      <p class="section-sub">Brasa, mar y producto. Una pequeña muestra de los platos que salen cada día de nuestra cocina.</p>
+    </div>
+
+    <div class="galeria-grid">
+      <div class="g-item g1 reveal-scale" data-cap="Arroz meloso de marisco"><img src="assets/arroz-caldoso.png" alt="Arroz meloso de marisco" /></div>
+      <div class="g-item g2 reveal-scale delay-1" data-cap="Chipirón a la plancha"><img src="assets/chipiron-plancha.png" alt="Chipirones a la plancha con salsa mery" /></div>
+      <div class="g-item g3 reveal-scale delay-2" data-cap="Bocadillo Estrella"><img src="assets/bocata-estrella.png" alt="Bocadillo Estrella con patatas" /></div>
+      <div class="g-item g4 reveal-scale delay-1" data-cap="Chuletas de cordero"><img src="assets/chuletas-cordero.png" alt="Chuletas de cordero a la brasa" /></div>
+      <div class="g-item g5 reveal-scale delay-2" data-cap="Parrillada de carne"><img src="assets/parrillada-carnes.png" alt="Parrillada de carne con patatas" /></div>
+      <div class="g-item g6 reveal-scale" data-cap="Pescado a la plancha"><img src="assets/pescado-plancha.png" alt="Pescado a la plancha con verduras" /></div>
+      <div class="g-item g7 reveal-scale delay-1" data-cap="Bacalao en tempura"><img src="assets/bacalao-tempura.png" alt="Bacalao en tempura con crema de piquillo" /></div>
+      <div class="g-item g8 reveal-scale delay-2" data-cap="Postres caseros"><img src="assets/postre-bizcocho.png" alt="Postre casero" /></div>
+      <div class="g-item g9 reveal-scale" data-cap="Alcachofas con foie y jamón"><img src="assets/alcachofas-foie.jpg" alt="Corazones de alcachofa con foie, huevo y jamón ibérico" /></div>
+      <div class="g-item g10 reveal-scale delay-1" data-cap="Queso frito con arándanos"><img src="assets/queso-frito.jpg" alt="Queso fresco frito con confitura de arándanos" /></div>
+      <div class="g-item g11 reveal-scale delay-2" data-cap="Burrata con verduras asadas"><img src="assets/torre-burrata.jpg" alt="Plato con burrata y verduras asadas" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISITA ============ -->
+<section class="visita" id="visita">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">Visítanos</span>
+      <h2 class="section-title">Plaça Major, <em>Paiporta</em></h2>
+      <p class="section-sub">Reserva tu mesa o pásate sin avisar — siempre habrá un sitio para ti.</p>
+    </div>
+
+    <div class="visita-grid">
+      <div class="info-card reveal">
+        <h3>Contacto</h3>
+        <div class="info-row">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.86 19.86 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div class="info-text">
+            <strong>Teléfono / Reservas</strong>
+            <a href="tel:665442769">665 442 769</a>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="info-text">
+            <strong>Dirección</strong>
+            <a href="https://www.google.com/maps?q=Pla%C3%A7a+Major%2C+3%2C+46200+Paiporta%2C+Valencia" target="_blank" rel="noopener">Plaça Major, 3 · 46200 Paiporta, Valencia</a>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon" style="background: rgba(37, 211, 102, 0.15); color: #25d366;">
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.4-1.4-.9-.8-1.4-1.8-1.6-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1-1.1 2.5s1.1 2.9 1.3 3.1c.2.2 2.2 3.4 5.4 4.7.7.3 1.3.5 1.8.6.7.2 1.4.2 2 .1.6-.1 1.7-.7 2-1.4.3-.7.3-1.2.2-1.4-.1-.2-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.6 1.4 5.1L2 22l5-1.3c1.5.8 3.2 1.3 5 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3.3.9.9-3.2-.2-.3C3.7 14.6 3.3 13.3 3.3 12 3.3 7.2 7.2 3.3 12 3.3s8.7 3.9 8.7 8.7-3.9 8.7-8.7 8.7z"/></svg>
+          </div>
+          <div class="info-text">
+            <strong>WhatsApp</strong>
+            <a href="https://wa.me/34665442769?text=Hola%2C%20me%20gustar%C3%ADa%20hacer%20una%20reserva%20en%20Nueva%20Estrella" target="_blank" rel="noopener">Escríbenos para reservar</a>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+          <div class="info-text">
+            <strong>Instagram</strong>
+            <a href="https://www.instagram.com/nuevaestrella.paiporta/" target="_blank" rel="noopener">@nuevaestrella.paiporta</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="horario reveal">
+        <h3>Horario</h3>
+        <div class="hor-row" data-day="4"><span class="hor-day">Jueves</span><span class="hor-time">12:00 – 17:00</span></div>
+        <div class="hor-row" data-day="5"><span class="hor-day">Viernes</span><span class="hor-time">12:00 – 23:30</span></div>
+        <div class="hor-row" data-day="6"><span class="hor-day">Sábado</span><span class="hor-time">12:00 – 23:30</span></div>
+        <div class="hor-row" data-day="0"><span class="hor-day">Domingo</span><span class="hor-time">12:00 – 17:00</span></div>
+        <div class="hor-row" data-day="1"><span class="hor-day">Lunes</span><span class="hor-time cerrado">Cerrado</span></div>
+        <div class="hor-row" data-day="2"><span class="hor-day">Martes</span><span class="hor-time cerrado">Cerrado</span></div>
+        <div class="hor-row" data-day="3"><span class="hor-day">Miércoles</span><span class="hor-time">12:00 – 17:00</span></div>
+      </div>
+
+      <div class="map-wrap reveal">
+        <iframe src="https://www.google.com/maps?q=Pla%C3%A7a+Major%2C+3%2C+46200+Paiporta%2C+Valencia&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ubicación Restaurante Nueva Estrella"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHATSAPP FLOAT ============ -->
+<a href="https://wa.me/34665442769?text=Hola%2C%20me%20gustar%C3%ADa%20hacer%20una%20reserva%20en%20Nueva%20Estrella" target="_blank" rel="noopener" class="wa-float" aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.4-1.4-.9-.8-1.4-1.8-1.6-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1-1.1 2.5s1.1 2.9 1.3 3.1c.2.2 2.2 3.4 5.4 4.7.7.3 1.3.5 1.8.6.7.2 1.4.2 2 .1.6-.1 1.7-.7 2-1.4.3-.7.3-1.2.2-1.4-.1-.2-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.6 1.4 5.1L2 22l5-1.3c1.5.8 3.2 1.3 5 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3.3.9.9-3.2-.2-.3C3.7 14.6 3.3 13.3 3.3 12 3.3 7.2 7.2 3.3 12 3.3s8.7 3.9 8.7 8.7-3.9 8.7-8.7 8.7z"/></svg>
+</a>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <img src="assets/logo.png" alt="Logo Restaurante Nueva Estrella" class="footer-logo-img" />
+  <div class="footer-logo">Restaurante <span>Nueva Estrella</span></div>
+  <div class="footer-sub">Paiporta · desde 1999</div>
+  <div class="footer-lema">«Calidad y profesionalidad a su servicio.»</div>
+  <div class="copyright">
+    © <span id="year"></span> Restaurante Nueva Estrella · Plaça Major, 3 · 46200 Paiporta, Valencia · Reservas 665 442 769
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  }, { passive: true });
+
+  // Burger
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+    burger.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    burger.classList.remove('open');
+  }));
+
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Today highlight
+  const today = new Date().getDay();
+  document.querySelectorAll('.hor-row').forEach(r => {
+    if (parseInt(r.dataset.day, 10) === today) r.classList.add('today');
+  });
+
+  // Tabs carta
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.carta-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.target).classList.add('active');
+    });
+  });
+
+  // Intersection Observer reveals
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal, .reveal-scale').forEach(el => revealObs.observe(el));
+
+  // Counter animation
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = parseInt(el.dataset.count, 10);
+        const duration = 1800;
+        const startTime = performance.now();
+        const step = (now) => {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(eased * target).toLocaleString('es-ES');
+          if (progress < 1) requestAnimationFrame(step);
+          else el.textContent = target.toLocaleString('es-ES');
+        };
+        requestAnimationFrame(step);
+        counterObs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stat-num').forEach(el => counterObs.observe(el));
+
+  // Parallax suave en la imagen del about
+  const aboutImg = document.querySelector('.about-img-wrap img');
+  if (aboutImg) {
+    window.addEventListener('scroll', () => {
+      const rect = aboutImg.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        const offset = (window.innerHeight - rect.top) * 0.04;
+        aboutImg.style.transform = `translateY(${-offset}px) scale(1.05)`;
+      }
+    }, { passive: true });
+  }
+
+  // Parallax decorativo en hero (grid pattern)
+  const heroBg = document.querySelector('.hero');
+  if (heroBg) {
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y < window.innerHeight) {
+        heroBg.style.backgroundPositionY = (y * 0.4) + 'px';
+      }
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>
