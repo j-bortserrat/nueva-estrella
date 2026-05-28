@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Restaurante Nueva Estrella · Cocina tradicional en Paiporta</title>
 <meta name="description" content="Restaurante Nueva Estrella, cocina casera y tradicional en Paiporta desde 1999. Arroces, brasas, pescados y platos de mercado. Reservas: 665 442 769." />
-<link rel="icon" type="image/png" href="assets/logo.png" />
-<link rel="apple-touch-icon" href="assets/logo.png" />
+<link rel="icon" type="image/png" href="assets/logo.png?v=2" />
+<link rel="apple-touch-icon" href="assets/logo.png?v=2" />
 <meta property="og:title" content="Restaurante Nueva Estrella · Paiporta" />
 <meta property="og:description" content="Cocina casera y tradicional en Paiporta desde 1999. Calidad y profesionalidad a su servicio." />
-<meta property="og:image" content="assets/logo.png" />
+<meta property="og:image" content="assets/logo.png?v=2" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="es_ES" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -805,6 +805,7 @@
   .galeria {
     background: linear-gradient(180deg, var(--noche-profunda) 0%, var(--noche) 100%);
   }
+  .galeria-hint { display: none; }
   .galeria-grid {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
@@ -1042,33 +1043,65 @@
     .dish-grid { grid-template-columns: 1fr; gap: 0.2rem; }
     section { padding: 4.5rem 1.4rem; }
     .section-head { margin-bottom: 3rem; }
-    /* Galería tipo masonry (2 columnas con alturas naturales) */
+    /* Galería: carrusel horizontal con scroll-snap */
     .galeria-grid {
-      display: block;
-      column-count: 2;
-      column-gap: 0.8rem;
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      gap: 1rem;
+      padding: 0.5rem 1.4rem 2rem;
+      margin: 0 -1.4rem;
       grid-template-columns: none;
       grid-auto-rows: auto;
+      scroll-padding-left: 1.4rem;
+      scrollbar-width: none;
     }
+    .galeria-grid::-webkit-scrollbar { display: none; }
     .g-item, .g1, .g2, .g3, .g4, .g5, .g6, .g7, .g8, .g9, .g10, .g11 {
       grid-column: unset !important;
       grid-row: unset !important;
-      break-inside: avoid;
-      -webkit-column-break-inside: avoid;
-      page-break-inside: avoid;
-      display: block;
-      width: 100%;
-      height: auto;
-      margin-bottom: 0.8rem;
-      border-radius: 3px;
+      flex: 0 0 78%;
+      height: 420px;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+      border-radius: 4px;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.5);
+      position: relative;
     }
+    .g-item:first-child { margin-left: 0; }
+    .g-item:last-child { margin-right: 1rem; }
     .g-item img {
       width: 100%;
-      height: auto;
-      display: block;
-      transition: transform .6s ease;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.95) saturate(1.1);
     }
-    .g-item:active img { transform: scale(1.02); }
+    /* Indicador de swipe */
+    .galeria { position: relative; }
+    .galeria-hint {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      color: var(--dorado);
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-top: 0.4rem;
+      font-weight: 500;
+    }
+    .galeria-hint .arrow {
+      display: inline-block;
+      animation: arrowSlide 1.8s ease-in-out infinite;
+    }
+    @keyframes arrowSlide {
+      0%, 100% { transform: translateX(0); opacity: 0.6; }
+      50% { transform: translateX(6px); opacity: 1; }
+    }
+    .galeria-hint { display: flex; }
     .menu-card { padding: 2rem 1.2rem; }
     .menu-cols { grid-template-columns: 1fr; gap: 2rem; }
     .panel-sub::before, .panel-sub::after { width: 30px; margin: 0 0.6rem; }
@@ -1167,8 +1200,7 @@
     .hor-time { font-size: 1rem; }
     .hor-row.today { margin: 0 -0.7rem; padding: 0.85rem 0.7rem; }
 
-    .galeria-grid { column-gap: 0.6rem; }
-    .g-item, .g1, .g2, .g3, .g4, .g5, .g6, .g7, .g8, .g9, .g10, .g11 { margin-bottom: 0.6rem; }
+    .g-item, .g1, .g2, .g3, .g4, .g5, .g6, .g7, .g8, .g9, .g10, .g11 { height: 380px; flex-basis: 82%; }
     .map-wrap { height: 260px; }
 
     footer { padding: 3rem 1rem 1.5rem; }
@@ -1192,7 +1224,7 @@
 
 <nav id="nav">
   <a href="#top" class="logo">
-    <img src="assets/logo.png" alt="Logo Restaurante Nueva Estrella" class="logo-img" />
+    <img src="assets/logo.png?v=2" alt="Logo Restaurante Nueva Estrella" class="logo-img" />
     <span class="logo-text">
       <span class="name">Restaurante <span>Nueva Estrella</span></span>
       <span class="sub">Paiporta · desde 1999</span>
@@ -1523,6 +1555,7 @@
       <div class="g-item g10 reveal-scale delay-1" data-cap="Queso frito con arándanos"><img src="assets/queso-frito.jpg" alt="Queso fresco frito con confitura de arándanos" /></div>
       <div class="g-item g11 reveal-scale delay-2" data-cap="Burrata con verduras asadas"><img src="assets/torre-burrata.jpg" alt="Plato con burrata y verduras asadas" /></div>
     </div>
+    <div class="galeria-hint"><span>Desliza</span><span class="arrow">→</span></div>
   </div>
 </section>
 
@@ -1601,7 +1634,7 @@
 
 <!-- ============ FOOTER ============ -->
 <footer>
-  <img src="assets/logo.png" alt="Logo Restaurante Nueva Estrella" class="footer-logo-img" />
+  <img src="assets/logo.png?v=2" alt="Logo Restaurante Nueva Estrella" class="footer-logo-img" />
   <div class="footer-logo">Restaurante <span>Nueva Estrella</span></div>
   <div class="footer-sub">Paiporta · desde 1999</div>
   <div class="footer-lema">«Calidad y profesionalidad a su servicio.»</div>
