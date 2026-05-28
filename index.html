@@ -25,8 +25,8 @@
     --crema-suave: #e7d4b3;
     --dorado: #c79a4a;
     --dorado-claro: #e0bb73;
-    --estrella: #9c2a1a;
-    --estrella-brasa: #c0411f;
+    --estrella: #6b2424;
+    --estrella-brasa: #8a3030;
     --texto: #f3e6cf;
     --texto-tenue: rgba(243, 230, 207, 0.72);
     --linea: rgba(199, 154, 74, 0.22);
@@ -82,7 +82,7 @@
     text-decoration: none;
   }
   .logo-img {
-    height: 48px;
+    height: 52px;
     width: auto;
     object-fit: contain;
     flex-shrink: 0;
@@ -171,7 +171,7 @@
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse at 20% 30%, rgba(192, 65, 31, 0.18), transparent 55%),
+      radial-gradient(ellipse at 20% 30%, rgba(138, 48, 48, 0.22), transparent 55%),
       radial-gradient(ellipse at 80% 70%, rgba(199, 154, 74, 0.14), transparent 60%),
       linear-gradient(180deg, var(--noche) 0%, var(--noche-profunda) 100%);
     z-index: 0;
@@ -280,7 +280,7 @@
     background: var(--estrella-brasa);
     border-color: var(--estrella-brasa);
     transform: translateY(-2px);
-    box-shadow: 0 12px 30px rgba(156, 42, 26, 0.4);
+    box-shadow: 0 12px 30px rgba(107, 36, 36, 0.4);
   }
   .btn-ghost {
     color: var(--crema);
@@ -476,10 +476,72 @@
     inset: 0;
     background:
       radial-gradient(circle at 10% 10%, rgba(199, 154, 74, 0.06), transparent 40%),
-      radial-gradient(circle at 90% 90%, rgba(156, 42, 26, 0.07), transparent 40%);
+      radial-gradient(circle at 90% 90%, rgba(107, 36, 36, 0.07), transparent 40%);
     pointer-events: none;
   }
   .carta .container { position: relative; z-index: 1; }
+  /* Toggle principal Carta / Menú */
+  .modo-switch {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 3.5rem;
+    border: 1px solid var(--linea);
+    border-radius: 4px;
+    overflow: hidden;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+    background: rgba(34, 19, 16, 0.4);
+  }
+  .modo-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--texto-tenue);
+    padding: 1.3rem 1.8rem;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all .35s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    position: relative;
+  }
+  .modo-btn + .modo-btn { border-left: 1px solid var(--linea); }
+  .modo-btn:hover { color: var(--crema); background: rgba(199, 154, 74, 0.06); }
+  .modo-btn.active {
+    background: var(--estrella);
+    color: var(--crema);
+  }
+  .modo-btn.active .modo-num { color: var(--dorado-claro); }
+  .modo-num {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--dorado);
+    letter-spacing: 1px;
+    transition: color .35s ease;
+  }
+  .modo-label {
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .modo-panel { display: none; animation: fadeIn .5s ease; }
+  .modo-panel.active { display: block; }
+  .modo-intro {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--texto-tenue);
+    max-width: 640px;
+    margin: 0 auto 3rem;
+  }
+
   .carta-tabs {
     display: flex;
     justify-content: center;
@@ -590,7 +652,7 @@
   .postres-msg {
     text-align: center;
     padding: 4rem 2rem;
-    background: linear-gradient(135deg, rgba(199, 154, 74, 0.08), rgba(156, 42, 26, 0.06));
+    background: linear-gradient(135deg, rgba(199, 154, 74, 0.08), rgba(107, 36, 36, 0.06));
     border: 1px solid var(--linea);
     border-radius: 4px;
     max-width: 640px;
@@ -637,7 +699,7 @@
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(circle at 80% 20%, rgba(156, 42, 26, 0.12), transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(107, 36, 36, 0.12), transparent 50%),
       radial-gradient(circle at 20% 80%, rgba(199, 154, 74, 0.08), transparent 50%);
     pointer-events: none;
   }
@@ -712,11 +774,11 @@
     border-radius: 2px;
     min-width: 240px;
     text-align: center;
-    background: rgba(156, 42, 26, 0.08);
+    background: rgba(107, 36, 36, 0.08);
     transition: all .3s ease;
   }
   .precio-box:hover {
-    background: rgba(156, 42, 26, 0.18);
+    background: rgba(107, 36, 36, 0.18);
     transform: translateY(-3px);
   }
   .precio-box .num {
@@ -766,21 +828,6 @@
     transform: scale(1.08);
     filter: brightness(1) saturate(1.15);
   }
-  .g-item::after {
-    content: attr(data-cap);
-    position: absolute;
-    left: 1.2rem; bottom: 1.2rem;
-    color: var(--crema);
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 1.1rem;
-    opacity: 0;
-    transform: translateY(15px);
-    transition: all .4s ease;
-    z-index: 2;
-    text-shadow: 0 2px 12px rgba(0,0,0,0.7);
-  }
-  .g-item:hover::after { opacity: 1; transform: translateY(0); }
   .g1  { grid-column: span 6; grid-row: span 2; }
   .g2  { grid-column: span 3; grid-row: span 1; }
   .g3  { grid-column: span 3; grid-row: span 1; }
@@ -874,7 +921,7 @@
   }
   .hor-row:last-child { border-bottom: none; }
   .hor-row.today {
-    background: rgba(156, 42, 26, 0.15);
+    background: rgba(107, 36, 36, 0.15);
     margin: 0 -1rem;
     padding: 0.95rem 1rem;
     border-radius: 3px;
@@ -916,7 +963,7 @@
     text-align: center;
   }
   footer .footer-logo-img {
-    height: 80px;
+    height: 90px;
     width: auto;
     margin: 0 auto 1rem;
     display: block;
@@ -1010,6 +1057,13 @@
     .info-card, .horario { padding: 1.8rem 1.4rem; }
     .map-wrap { height: 300px; margin-top: 1.5rem; }
 
+    /* Switch Carta / Menú */
+    .modo-switch { margin-bottom: 2.5rem; }
+    .modo-btn { padding: 1rem 0.8rem; gap: 0.25rem; }
+    .modo-label { font-size: 0.7rem; letter-spacing: 2px; }
+    .modo-num { font-size: 0.75rem; }
+    .modo-intro { font-size: 1.1rem; margin-bottom: 2rem; }
+
     /* Tabs con scroll horizontal */
     .carta-tabs {
       flex-wrap: nowrap;
@@ -1038,9 +1092,7 @@
     .postres-msg { padding: 3rem 1.4rem; }
     .postres-msg h3 { font-size: 1.8rem; }
 
-    /* Galería captions siempre visibles */
-    .g-item::after { opacity: 1; transform: translateY(0); font-size: 0.95rem; left: 0.8rem; bottom: 0.8rem; }
-    .g-item img { filter: brightness(0.7) saturate(1.05); }
+    .g-item img { filter: brightness(0.9) saturate(1.05); }
   }
 
   @media (max-width: 520px) {
@@ -1126,8 +1178,7 @@
   </a>
   <ul class="nav-links" id="navLinks">
     <li><a href="#nosotros">Nosotros</a></li>
-    <li><a href="#carta">Carta</a></li>
-    <li><a href="#menu">Menú</a></li>
+    <li><a href="#carta">Carta y Menú</a></li>
     <li><a href="#galeria">Galería</a></li>
     <li><a href="#visita">Visítanos</a></li>
     <li><a href="tel:665442769" class="nav-cta">Reservar</a></li>
@@ -1150,7 +1201,6 @@
       Nueva
       <span class="estrella">Estrella</span>
     </h1>
-    <p class="tag reveal delay-2">Cocina casera, tradicional y de mercado en el corazón de Paiporta. Más de veinticinco años cocinando con la receta de la madre y el atrevimiento del presente.</p>
     <p class="lema reveal delay-3">— Calidad y profesionalidad a su servicio —</p>
     <div class="hero-ctas reveal delay-4">
       <a href="#carta" class="btn btn-primary">Ver la carta</a>
@@ -1197,15 +1247,26 @@
   </div>
 </section>
 
-<!-- ============ CARTA ============ -->
+<!-- ============ CARTA + MENÚ ============ -->
 <section class="carta" id="carta">
   <div class="container">
     <div class="section-head reveal">
-      <span class="section-eyebrow">Nuestra carta</span>
+      <span class="section-eyebrow">Nuestra cocina</span>
       <h2 class="section-title">Sabor que <em>se queda</em></h2>
-      <p class="section-sub">Brasas, pescados de mercado y los entrantes de toda la vida. La carta completa, sin atajos.</p>
     </div>
 
+    <!-- Toggle principal Carta / Menú -->
+    <div class="modo-switch reveal">
+      <button class="modo-btn active" data-modo="modo-carta">
+        <span class="modo-label">Carta</span>
+      </button>
+      <button class="modo-btn" data-modo="modo-menu">
+        <span class="modo-label">Menú fin de semana</span>
+      </button>
+    </div>
+
+    <!-- ===== MODO CARTA ===== -->
+    <div class="modo-panel active" id="modo-carta">
     <div class="carta-tabs reveal">
       <button class="tab active" data-target="entrantes">Entrantes y Ensaladas</button>
       <button class="tab" data-target="carnes">Carnes</button>
@@ -1351,17 +1412,11 @@
       </div>
     </div>
 
-  </div>
-</section>
+    </div><!-- /modo-carta -->
 
-<!-- ============ MENÚ ============ -->
-<section class="menu-section" id="menu">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="section-eyebrow">Menú fin de semana</span>
-      <h2 class="section-title">Para compartir <em>mesa y tiempo</em></h2>
-      <p class="section-sub">Una propuesta cambiante con arroces melosos, guisos de cuchara y brasas — la cocina de Antonia llevada a tu mesa.</p>
-    </div>
+    <!-- ===== MODO MENÚ ===== -->
+    <div class="modo-panel" id="modo-menu">
+    <p class="modo-intro reveal">Una propuesta cambiante con arroces melosos, guisos de cuchara y brasas — la cocina de Antonia llevada a tu mesa.</p>
 
     <div class="menu-card reveal">
       <div class="menu-cols">
@@ -1418,6 +1473,9 @@
         </div>
       </div>
     </div>
+
+    </div><!-- /modo-menu -->
+
   </div>
 </section>
 
@@ -1559,7 +1617,19 @@
     if (parseInt(r.dataset.day, 10) === today) r.classList.add('today');
   });
 
-  // Tabs carta
+  // Toggle Carta / Menú
+  const modoBtns = document.querySelectorAll('.modo-btn');
+  const modoPanels = document.querySelectorAll('.modo-panel');
+  modoBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      modoBtns.forEach(b => b.classList.remove('active'));
+      modoPanels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.modo).classList.add('active');
+    });
+  });
+
+  // Tabs dentro de Carta
   const tabs = document.querySelectorAll('.tab');
   const panels = document.querySelectorAll('.carta-panel');
   tabs.forEach(tab => {
