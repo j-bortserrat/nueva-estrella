@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Carta y Menú · Restaurante Nueva Estrella</title>
+<meta name="description" content="Carta completa del Restaurante Nueva Estrella en Paiporta: entrantes, carnes, pescados, vinos y postres. Además del menú fin de semana." />
+<link rel="icon" type="image/png" href="assets/logo.png?v=2" />
+<link rel="apple-touch-icon" href="assets/logo.png?v=2" />
+<meta property="og:title" content="Carta y Menú · Restaurante Nueva Estrella" />
+<meta property="og:description" content="Brasas, arroces, pescados de mercado y los entrantes de toda la vida." />
+<meta property="og:image" content="assets/logo.png?v=2" />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body class="has-hero">
+
+<nav id="nav">
+  <a href="index.html" class="nav-brand">
+    <img class="brand-logo" src="assets/logo.png?v=2" alt="Logo Nueva Estrella">
+    <span class="brand-text">
+      Nueva <span>Estrella</span>
+      <span class="brand-sub">Paiporta · desde 1999</span>
+    </span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="nosotros.html">Nosotros</a></li>
+    <li><a href="carta.html" class="current">Carta y Menú</a></li>
+    <li><a href="resenas.html">Reseñas</a></li>
+    <li><a href="index.html#visita">Visítanos</a></li>
+    <li><a href="tel:665442769" class="nav-cta">Reservar</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Menú"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- ============ PAGE HERO ============ -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <span class="eyebrow">Nuestra cocina</span>
+    <h1>Carta y <em>Menú</em></h1>
+    <p class="sub">Brasas, pescados de mercado y los entrantes de toda la vida.</p>
+  </div>
+</section>
+
+<!-- ============ CARTA + MENÚ ============ -->
+<section class="carta">
+  <div class="container">
+    <div class="modo-switch reveal">
+      <button class="modo-btn active" data-modo="modo-carta"><span class="modo-label">Carta</span></button>
+      <button class="modo-btn" data-modo="modo-menu"><span class="modo-label">Menú fin de semana</span></button>
+    </div>
+
+    <!-- ===== MODO CARTA ===== -->
+    <div class="modo-panel active" id="modo-carta">
+      <div class="carta-tabs reveal">
+        <button class="tab active" data-target="entrantes">Entrantes y Ensaladas</button>
+        <button class="tab" data-target="carnes">Carnes</button>
+        <button class="tab" data-target="pescados">Pescados</button>
+        <button class="tab" data-target="bocadillos">Bocadillos y Hamburguesas</button>
+        <button class="tab" data-target="vinos">Vinos</button>
+        <button class="tab" data-target="postres">Postres</button>
+      </div>
+
+      <div class="carta-panel active" id="entrantes">
+        <h3 class="panel-sub reveal">Entrantes</h3>
+        <div class="dish-grid reveal">
+          <div class="dish"><span class="dish-name">Tabla de jamón y queso manchego</span><span class="dish-dots"></span><span class="dish-price">15,00 €</span></div>
+          <div class="dish"><span class="dish-name">Tabla manchega<small>jamón, queso manchego, salchichón y chorizo ibérico</small></span><span class="dish-dots"></span><span class="dish-price">17,00 €</span></div>
+          <div class="dish"><span class="dish-name">Tabla de jamón ibérico<small>50% raza ibérica</small></span><span class="dish-dots"></span><span class="dish-price">20,00 €</span></div>
+          <div class="dish"><span class="dish-name">Foie de pato con cebolla caramelizada<small>y sirope de Pedro Ximénez</small></span><span class="dish-dots"></span><span class="dish-price">15,00 €</span></div>
+          <div class="dish"><span class="dish-name">Anchoas del Cantábrico Nº 0<small>sobre fondo de tomate natural</small></span><span class="dish-dots"></span><span class="dish-price">12,00 €</span></div>
+          <div class="dish"><span class="dish-name">Queso de cabra con cebolla caramelizada<small>y confitura de fresa</small></span><span class="dish-dots"></span><span class="dish-price">13,00 €</span></div>
+          <div class="dish"><span class="dish-name">Queso fresco frito<small>con confitura de arándanos</small></span><span class="dish-dots"></span><span class="dish-price">8,00 €</span></div>
+          <div class="dish"><span class="dish-name">Corazones de alcachofa<small>crema de boletus, foie y huevo poché</small></span><span class="dish-dots"></span><span class="dish-price">13,00 €</span></div>
+          <div class="dish"><span class="dish-name">Tabla de verduras a la plancha</span><span class="dish-dots"></span><span class="dish-price">13,00 €</span></div>
+          <div class="dish"><span class="dish-name">Revuelto de setas y ajetes<small>con morcilla, salmón, gambas o jamón</small></span><span class="dish-dots"></span><span class="dish-price">13,00 €</span></div>
+          <div class="dish"><span class="dish-name">Buñuelos de bacalao<small>con alioli negro y crema de piquillo</small></span><span class="dish-dots"></span><span class="dish-price">3,00 €/ud</span></div>
+          <div class="dish"><span class="dish-name">Pulpo a la brasa con cachelos</span><span class="dish-dots"></span><span class="dish-price">18,00 €</span></div>
+          <div class="dish"><span class="dish-name">Gambones al ajillo<small>con reducción de brandy (6 uds)</small></span><span class="dish-dots"></span><span class="dish-price">13,00 €</span></div>
+          <div class="dish"><span class="dish-name">Crujiente de berenjena a los tres quesos<small>con miel y virutas de jamón</small></span><span class="dish-dots"></span><span class="dish-price">15,00 €</span></div>
+          <div class="dish"><span class="dish-name">Tartar de salmón ahumado<small>con aguacate y mango</small></span><span class="dish-dots"></span><span class="dish-price">15,00 €</span></div>
+          <div class="dish"><span class="dish-name">Rabo de toro mechado<small>crema de patata trufada y huevo poché</small></span><span class="dish-dots"></span><span class="dish-price">15,00 €</span></div>
+          <div class="dish"><span class="dish-name">Zamburiñas con langostinos a la plancha</span><span class="dish-dots"></span><span class="dish-price">3,50 €/ud</span></div>
+          <div class="dish"><span class="dish-name">Gofre de patata con confit de pato<small>pimientos e higos confitados</small></span><span class="dish-dots"></span><span class="dish-price">15,00 €</span></div>
+          <div class="dish"><span class="dish-name">Croquetas de jamón o boletus</span><span class="dish-dots"></span><span class="dish-price">3,50 €/ud</span></div>
+          <div class="dish"><span class="dish-name">Calamar a la romana</span><span class="dish-dots"></span><span class="dish-price">12,00 €</span></div>
+          <div class="dish"><span class="dish-name">Chipirón a la plancha<small>con salsa mery</small></span><span class="dish-dots"></span><span class="dish-price">12,00 €</span></div>
+          <div class="dish"><span class="dish-name">Patatas bravas</span><span class="dish-dots"></span><span class="dish-price">7,00 €</span></div>
+          <div class="dish"><span class="dish-name">Suspiros de jamón con pimientos del padrón</span><span class="dish-dots"></span><span class="dish-price">8,00 €</span></div>
+          <div class="dish"><span class="dish-name">Zarajos de Cuenca</span><span class="dish-dots"></span><span class="dish-price">6,00 €</span></div>
+          <div class="dish"><span class="dish-name">Ensaladilla rusa</span><span class="dish-dots"></span><span class="dish-price">8,00 €</span></div>
+          <div class="dish"><span class="dish-name">Sepionet a la plancha</span><span class="dish-dots"></span><span class="dish-price">14,00 €</span></div>
+          <div class="dish"><span class="dish-name">Oreja de cerdo adobada</span><span class="dish-dots"></span><span class="dish-price">8,00 €</span></div>
+          <div class="dish"><span class="dish-name">Morro</span><span class="dish-dots"></span><span class="dish-price">7,00 €</span></div>
+          <div class="dish"><span class="dish-name">Esgarraet</span><span class="dish-dots"></span><span class="dish-price">8,00 €</span></div>
+        </div>
+        <h3 class="panel-sub reveal">Ensaladas</h3>
+        <div class="dish-grid reveal">
+          <div class="dish"><span class="dish-name">Ensalada de tomates raf<small>brotes, albahaca, anchoas y frutos secos</small></span><span class="dish-dots"></span><span class="dish-price">13,00 €</span></div>
+          <div class="dish"><span class="dish-name">Ensalada de ventresca de atún<small>pimientos asados, tomate raf y mozzarella fresca</small></span><span class="dish-dots"></span><span class="dish-price">15,00 €</span></div>
+          <div class="dish"><span class="dish-name">Ensalada de canónigos<small>con queso de cabra y virutas de jamón</small></span><span class="dish-dots"></span><span class="dish-price">13,00 €</span></div>
+          <div class="dish"><span class="dish-name">Ensalada Estrella<small>lechuga, tomate, atún, queso, anchoas, espárragos y huevo</small></span><span class="dish-dots"></span><span class="dish-price">10,00 €</span></div>
+        </div>
+      </div>
+
+      <div class="carta-panel" id="carnes">
+        <div class="dish-grid reveal">
+          <div class="dish"><span class="dish-name">Chuletón de ternera a la brasa<small>800 g</small></span><span class="dish-dots"></span><span class="dish-price">30,00 €</span></div>
+          <div class="dish"><span class="dish-name">Entrecot de ternera gallega a la brasa</span><span class="dish-dots"></span><span class="dish-price">19,50 €</span></div>
+          <div class="dish"><span class="dish-name">Solomillo de ternera a la brasa</span><span class="dish-dots"></span><span class="dish-price">21,00 €</span></div>
+          <div class="dish"><span class="dish-name">Bistec de ternera</span><span class="dish-dots"></span><span class="dish-price">14,00 €</span></div>
+          <div class="dish"><span class="dish-name">Pechuga de pollo<small>a la plancha o empanada</small></span><span class="dish-dots"></span><span class="dish-price">14,00 €</span></div>
+          <div class="dish"><span class="dish-name">Chuletas de cordero a la brasa</span><span class="dish-dots"></span><span class="dish-price">18,00 €</span></div>
+        </div>
+        <p class="panel-note">Todas las carnes pueden acompañarse de salsa pimienta o roquefort.</p>
+      </div>
+
+      <div class="carta-panel" id="pescados">
+        <div class="dish-grid reveal">
+          <div class="dish"><span class="dish-name">Emperador al corte<small>con salsa verde</small></span><span class="dish-dots"></span><span class="dish-price">17,00 €</span></div>
+          <div class="dish"><span class="dish-name">Bacalao en tempura<small>con crema de pimientos del piquillo</small></span><span class="dish-dots"></span><span class="dish-price">17,00 €</span></div>
+          <div class="dish"><span class="dish-name">Merluza a la romana</span><span class="dish-dots"></span><span class="dish-price">16,00 €</span></div>
+          <div class="dish"><span class="dish-name">Merluza a la plancha</span><span class="dish-dots"></span><span class="dish-price">16,00 €</span></div>
+          <div class="dish"><span class="dish-name">Sepionet con salsa verde</span><span class="dish-dots"></span><span class="dish-price">17,00 €</span></div>
+          <div class="dish"><span class="dish-name">Parrillada de pescado<small>½ emperador, merluza, sepionet y calamares</small></span><span class="dish-dots"></span><span class="dish-price">30,00 €</span></div>
+        </div>
+      </div>
+
+      <div class="carta-panel" id="bocadillos">
+        <h3 class="panel-sub reveal">Bocadillos</h3>
+        <div class="dish-grid reveal">
+          <div class="dish"><span class="dish-name">Bocadillo Estrella<small>ternera, queso, bacon, tomate, lechuga y mayonesa</small></span><span class="dish-dots"></span><span class="dish-price">10,00 €</span></div>
+          <div class="dish"><span class="dish-name">Chivito<small>lomo, bacon, lechuga, tomate y mayonesa</small></span><span class="dish-dots"></span><span class="dish-price">10,00 €</span></div>
+          <div class="dish"><span class="dish-name">Roseto<small>pechuga, cebolla, queso y mayonesa</small></span><span class="dish-dots"></span><span class="dish-price">10,00 €</span></div>
+          <div class="dish"><span class="dish-name">Jamón a la catalana</span><span class="dish-dots"></span><span class="dish-price">10,00 €</span></div>
+        </div>
+        <h3 class="panel-sub reveal">Hamburguesas</h3>
+        <div class="dish-grid reveal">
+          <div class="dish"><span class="dish-name">Hamburguesa Estrella<small>huevo, queso, bacon, tomate, lechuga y mayonesa</small></span><span class="dish-dots"></span><span class="dish-price">10,00 €</span></div>
+          <div class="dish"><span class="dish-name">Hamburguesa Especial<small>queso de cabra, cebolla caramelizada, confitura de tomate, lechuga y mayonesa</small></span><span class="dish-dots"></span><span class="dish-price">12,00 €</span></div>
+        </div>
+        <p class="panel-note">Opción Angus madurada 45 días: +3,00 €</p>
+        <h3 class="panel-sub reveal">Sándwiches y montaditos</h3>
+        <div class="dish-grid reveal">
+          <div class="dish"><span class="dish-name">Sándwich Estrella<small>pechuga, huevos, york, queso, bacon, lechuga y mayonesa</small></span><span class="dish-dots"></span><span class="dish-price">8,00 €</span></div>
+          <div class="dish"><span class="dish-name">Sándwich Vegetal<small>mayonesa, lechuga, tomate, maíz, zanahoria, atún, huevo duro, espárragos y anchoas</small></span><span class="dish-dots"></span><span class="dish-price">7,00 €</span></div>
+          <div class="dish"><span class="dish-name">Mixto<small>york y queso</small></span><span class="dish-dots"></span><span class="dish-price">4,00 €</span></div>
+          <div class="dish"><span class="dish-name">Montaditos fríos o calientes</span><span class="dish-dots"></span><span class="dish-price">3,00 €/ud</span></div>
+          <div class="dish"><span class="dish-name">Pan tostado con tomate y humus casero</span><span class="dish-dots"></span><span class="dish-price">1,00 €/pers</span></div>
+        </div>
+      </div>
+
+      <div class="carta-panel" id="vinos">
+        <h3 class="panel-sub reveal">Tintos</h3>
+        <div class="dish-grid reveal">
+          <div class="dish"><span class="dish-name">Asúa Crianza<small>D.O. Rioja · Tempranillo</small></span><span class="dish-dots"></span><span class="dish-price">18,00 €</span></div>
+          <div class="dish"><span class="dish-name">Bobal de San Juan<small>D.O. Utiel-Requena · Bobal</small></span><span class="dish-dots"></span><span class="dish-price">18,00 €</span></div>
+          <div class="dish"><span class="dish-name">Viña Real Crianza<small>D.O. Rioja · Tempranillo / Garnacha / Mazuelo</small></span><span class="dish-dots"></span><span class="dish-price">18,00 €</span></div>
+          <div class="dish"><span class="dish-name">Cune Crianza<small>D.O. Rioja · Tempranillo</small></span><span class="dish-dots"></span><span class="dish-price">18,00 €</span></div>
+          <div class="dish"><span class="dish-name">1860 Garnacha tintorera<small>D.O. Almansa</small></span><span class="dish-dots"></span><span class="dish-price">20,00 €</span></div>
+          <div class="dish"><span class="dish-name">Finca Vallejo Roble<small>D.O. Ribera del Duero · Tempranillo</small></span><span class="dish-dots"></span><span class="dish-price">20,00 €</span></div>
+          <div class="dish"><span class="dish-name">Bela Crianza<small>D.O. Ribera del Duero · Tempranillo</small></span><span class="dish-dots"></span><span class="dish-price">22,00 €</span></div>
+          <div class="dish"><span class="dish-name">Cune Roble<small>D.O. Ribera del Duero · Tempranillo</small></span><span class="dish-dots"></span><span class="dish-price">22,00 €</span></div>
+          <div class="dish"><span class="dish-name">Juan de Juanes<small>D.O. Valencia · Tempranillo / Garnacha / Syrah</small></span><span class="dish-dots"></span><span class="dish-price">16,00 €</span></div>
+          <div class="dish"><span class="dish-name">Venta del Puerto Nº 12<small>D.O. Valencia · Cabernet sauvignon / Tempranillo / Merlot / Syrah</small></span><span class="dish-dots"></span><span class="dish-price">22,00 €</span></div>
+          <div class="dish"><span class="dish-name">Les Alcusses<small>D.O. Valencia</small></span><span class="dish-dots"></span><span class="dish-price">22,00 €</span></div>
+        </div>
+        <h3 class="panel-sub reveal">Blancos y Rosados</h3>
+        <div class="dish-grid reveal">
+          <div class="dish"><span class="dish-name">La Val<small>D.O. Rías Baixas · Albariño</small></span><span class="dish-dots"></span><span class="dish-price">20,00 €</span></div>
+          <div class="dish"><span class="dish-name">Finca Vallejo<small>D.O. Rueda · Verdejo</small></span><span class="dish-dots"></span><span class="dish-price">20,00 €</span></div>
+          <div class="dish"><span class="dish-name">Castillo de Aza<small>D.O. Rueda · Verdejo</small></span><span class="dish-dots"></span><span class="dish-price">16,00 €</span></div>
+          <div class="dish"><span class="dish-name">Juan de Juanes Blanco<small>D.O. Valencia · Chardonnay / Macabeo</small></span><span class="dish-dots"></span><span class="dish-price">16,00 €</span></div>
+          <div class="dish"><span class="dish-name">Maruxa<small>D.O. Valdeorras · Godello</small></span><span class="dish-dots"></span><span class="dish-price">22,00 €</span></div>
+          <div class="dish"><span class="dish-name">Juan de Juanes Rosado<small>D.O. Valencia · Monastrell / Cabernet Sauvignon</small></span><span class="dish-dots"></span><span class="dish-price">16,00 €</span></div>
+        </div>
+      </div>
+
+      <div class="carta-panel" id="postres">
+        <div class="postres-msg reveal">
+          <div class="postres-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13h12l-1.5 7h-9z"/><path d="M5 13a7 7 0 0 1 14 0"/><path d="M12 6V3"/><path d="M9 4l3-1 3 1"/></svg>
+          </div>
+          <h3>Postres caseros</h3>
+          <p>Elaborados por nuestros pasteleros.</p>
+          <p class="pregunta">Pregúntanos.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MODO MENÚ ===== -->
+    <div class="modo-panel" id="modo-menu">
+      <p class="modo-intro reveal">Una propuesta cambiante con arroces melosos, guisos de cuchara y brasas — la cocina de Antonia llevada a tu mesa.</p>
+      <div class="menu-card reveal">
+        <div class="menu-cols">
+          <div class="menu-col">
+            <h3 class="menu-col-title">Entrantes</h3>
+            <ul class="menu-list">
+              <li>Ensalada valenciana</li>
+              <li>Pan con tomate y humus casero</li>
+            </ul>
+          </div>
+          <div class="menu-col">
+            <h3 class="menu-col-title">Primeros</h3>
+            <ul class="menu-list">
+              <li>Arroz meloso de marisco</li>
+              <li>Arroz amb fesols i naps</li>
+              <li>Tosta de salmón ahumado con brotes, roquefort y aguacate</li>
+              <li>Lasaña casera boloñesa</li>
+              <li>Crujiente de berenjena a los tres quesos con miel, virutas de jamón y cebolla caramelizada</li>
+              <li>Revuelto de setas con ajetes y jamón</li>
+              <li>Verduras a la plancha</li>
+              <li>Gazpacho andaluz casero</li>
+              <li>Ensaladilla rusa casera</li>
+              <li>Entremeses variados</li>
+              <li>Corazones de alcachofa con crema de boletus, foie y huevo poché</li>
+            </ul>
+          </div>
+          <div class="menu-col">
+            <h3 class="menu-col-title">Segundos</h3>
+            <ul class="menu-list">
+              <li>Rabo de toro estofado</li>
+              <li>Manitas de cerdo en su salsa</li>
+              <li>Carrillada al vino tinto</li>
+              <li>Chuletas de cordero a la brasa</li>
+              <li>Solomillo de cerdo con bacon y roquefort en cama de cebolla caramelizada</li>
+              <li>Codillo a la miel</li>
+              <li>Canelón de foie y pato con bechamel de jamón</li>
+              <li>Bacalao en tempura con crema de piquillo</li>
+              <li>Emperador a la plancha con salsa verde</li>
+              <li>Caldereta de cordero manchego</li>
+            </ul>
+          </div>
+        </div>
+        <div class="menu-precios">
+          <div class="precio-box">
+            <div class="num">24 €</div>
+            <div class="lbl">Menú completo</div>
+            <div class="desc">Postre, bebida y café no incluidos</div>
+          </div>
+          <div class="precio-box">
+            <div class="num">18 €</div>
+            <div class="lbl">Menú sencillo</div>
+            <div class="desc">1 plato a elegir entre primeros y segundos · postre, bebida y café no incluidos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATUS + WHATSAPP ============ -->
+<a href="index.html#visita" class="status-float" id="statusFloat" aria-label="Ver horario">
+  <span class="status-dot"></span>
+  <span class="status-txt">
+    <strong id="statusLabel">Abierto</strong>
+    <small id="statusSub">Hasta las 17:00</small>
+  </span>
+</a>
+<a href="https://wa.me/34665442769?text=Hola%2C%20me%20gustar%C3%ADa%20hacer%20una%20reserva%20en%20Nueva%20Estrella" target="_blank" rel="noopener" class="wa-float" aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.4-1.4-.9-.8-1.4-1.8-1.6-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1-1.1 2.5s1.1 2.9 1.3 3.1c.2.2 2.2 3.4 5.4 4.7.7.3 1.3.5 1.8.6.7.2 1.4.2 2 .1.6-.1 1.7-.7 2-1.4.3-.7.3-1.2.2-1.4-.1-.2-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.6 1.4 5.1L2 22l5-1.3c1.5.8 3.2 1.3 5 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3.3.9.9-3.2-.2-.3C3.7 14.6 3.3 13.3 3.3 12 3.3 7.2 7.2 3.3 12 3.3s8.7 3.9 8.7 8.7-3.9 8.7-8.7 8.7z"/></svg>
+</a>
+
+<footer>
+  <img src="assets/logo.png?v=2" alt="Logo Restaurante Nueva Estrella" class="footer-logo-img" />
+  <div class="footer-logo">Restaurante <span>Nueva Estrella</span></div>
+  <div class="footer-sub">Paiporta · desde 1999</div>
+  <div class="footer-lema">«Calidad y profesionalidad a su servicio.»</div>
+  <div class="copyright">
+    © <span id="year"></span> Restaurante Nueva Estrella · Plaça Major, 3 · 46200 Paiporta, Valencia · Reservas 665 442 769
+  </div>
+</footer>
+
+<script src="script.js?v=3"></script>
+</body>
+</html>
